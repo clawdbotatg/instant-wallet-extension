@@ -15,8 +15,9 @@ version and date. 0.1.14 is not uploaded yet. Publisher name "Instant Wallet", c
 - The dashboard has to be clicked by hand (Austin). Every page has its own Save draft; leaving a page without it loses the edits.
 - Listing: description, promo tile, category Tools. Screenshots, in this order (on the v0.1.13 GitHub release; CLAUDE.md
   "What to show first"): `1-wallet.png`, `2-no-seed-phrase.png`, `3-safe.png`, `4-social-recovery.png`. Austin
-  swapped them in and submitted for review 11-30; the live listing shows the old two until that passes.
-- Description (written 11-30, CLAUDE.md "What to show first"; paste it in Store listing → Description):
+  swapped them in and submitted them with the new description 11-30; the live listing shows the old ones until that
+  passes. The listing is locked while in review: ⋮ → Cancel review, edit, Save draft, Submit again.
+- Description (written 11-30, CLAUDE.md "What to show first"; submitted 11-30):
 
 ```
 Instant Wallet: an Ethereum wallet in seconds that will last forever.
