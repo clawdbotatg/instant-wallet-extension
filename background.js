@@ -140,13 +140,15 @@ async function isReady(tab) {
 }
 
 async function openPopup(byUser = false) {
-  const { wallet = WALLETS[0] } = await chrome.storage.local.get("wallet");
+  const { wallet = WALLETS[0], account } = await chrome.storage.local.get(["wallet", "account"]);
   const at = await chrome.windows.getLastFocused().catch(() => null);
   // tall as fits under the browser's toolbar, 760..920
   const width = 420, height = at?.height ? Math.max(760, Math.min(920, at.height - 88)) : 920;
   const pos = at?.left != null ? { left: Math.max(0, at.left + at.width - width - 16), top: at.top + 72 } : {};
-  // ?ext=1: with no wallet in this browser the page asks for the passkey at once, not the welcome page (11-30)
-  const make = p => chrome.windows.create({ url: `${wallet}/?ext=1`, type: "popup", width, height, focused: true, ...p });
+  // ?ext=1: signed out, the page asks for the passkey at once, not the welcome page (11-30). Only when this
+  // extension has seen a wallet before: a first-time user gets the welcome page and its Create wallet button,
+  // not a passkey picker with nothing in it.
+  const make = p => chrome.windows.create({ url: `${wallet}/${account ? "?ext=1" : ""}`, type: "popup", width, height, focused: true, ...p });
   const w = await make(pos).catch(() => make({})); // Chrome refuses a spot mostly off screen
   await chrome.storage.session.set({ popup: { windowId: w.id, tabId: w.tabs[0].id, byUser } });
 }
