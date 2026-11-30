@@ -8,8 +8,9 @@ Draft saved 10-28. Item ID `pbdhealfpnimcjjipgfhdplmecogkhdg`, publisher austin.
 The dashboard can't be driven by an extension (Chrome blocks it); a headless clone of the Chrome profile over CDP works.
 Google asks that account to sign in again every so often ("Verify it's you"): Austin has to do that by hand.
 
-**Submitted for review 11-14 (0.1.13). Status: pending review.** Broad host permissions mean an in-depth review (days,
-maybe longer). Publisher name "Instant Wallet", contact email verified, non-trader.
+**Live since 11-16 (0.1.13):** https://chromewebstore.google.com/detail/instant-wallet/pbdhealfpnimcjjipgfhdplmecogkhdg
+Submitted 11-14, so review took about 2 days. To check without the dashboard: open that link; the page shows the
+version and date. 0.1.14 is not uploaded yet. Publisher name "Instant Wallet", contact email verified, non-trader.
 
 - The dashboard has to be clicked by hand (Austin). Every page has its own Save draft; leaving a page without it loses the edits.
 - Listing: description, 2 screenshots (`1-wallet-list.png`, `2-approve.png`, on the v0.1.13 GitHub release), promo tile, category Tools.
