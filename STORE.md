@@ -16,6 +16,26 @@ version and date. 0.1.14 is not uploaded yet. Publisher name "Instant Wallet", c
 - Listing: description, promo tile, category Tools. Screenshots, in this order (on the v0.1.13 GitHub release; CLAUDE.md
   "What to show first"): `1-wallet.png`, `2-no-seed-phrase.png`, `3-safe.png`, `4-social-recovery.png`. Austin
   swapped them in and submitted for review 11-30; the live listing shows the old two until that passes.
+- Description (written 11-30, CLAUDE.md "What to show first"; paste it in Store listing → Description):
+
+```
+Instant Wallet: an Ethereum wallet in seconds that will last forever.
+
+- No seed phrase. Face ID or your fingerprint signs.
+- Social recovery. Lose your signers and you can get the wallet back. You get at least 7 days to cancel a recovery.
+- Backed by Safe. Your wallet is a Safe smart account with the same address on 14 networks. Add signers and pick how many must sign.
+- Fast and clean. Every transaction is shown in plain words before you sign.
+- Open source. You can run it all on your own computer.
+
+This extension puts it on every site. Instant Wallet shows up in a site's "connect wallet" list. When the site asks you to sign or send, Instant Wallet opens in a small window. You approve with Face ID or your wedgie (a DIY hardware wallet), and the answer goes back to the site.
+
+- No keys in the extension.
+- Works alongside your other wallets.
+
+Get a wallet: https://instantwallet.io
+Source: https://github.com/clawdbotatg/instant-wallet-extension
+```
+
 - Official URL is empty: it needs instantwallet.io verified in Google Search Console (optional).
 - For an update: bump the version, `./build.sh`, Package → Upload new package, Submit.
 

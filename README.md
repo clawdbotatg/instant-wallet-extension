@@ -1,12 +1,15 @@
 # Instant Wallet browser extension
 
-Use Instant Wallet on any site. The extension holds no keys. A site asks, Instant Wallet pops up in
-a small window, you approve there (Face ID, the wedgie), the answer goes back to the site.
+[Instant Wallet](https://instantwallet.io) is an Ethereum wallet in seconds that will last forever: no seed phrase,
+social recovery, backed by Safe. This extension puts it on any site. It holds no keys. A site asks, Instant Wallet pops
+up in a small window, you approve there (Face ID, the wedgie), the answer goes back to the site.
+
+Chrome Web Store: https://chromewebstore.google.com/detail/instant-wallet/pbdhealfpnimcjjipgfhdplmecogkhdg
 
 The website lives in [clawdbotatg/instant-wallet](https://github.com/clawdbotatg/instant-wallet); its side of this is
 `web/lib/extension.ts`.
 
-## Install (until it's in the Chrome Web Store)
+## Install from this folder
 
 1. `chrome://extensions` → Developer mode on → **Load unpacked** → pick this folder.
 2. Open instantwallet.io once with your wallet open. The extension learns your address.
