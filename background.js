@@ -145,7 +145,8 @@ async function openPopup(byUser = false) {
   // tall as fits under the browser's toolbar, 760..920
   const width = 420, height = at?.height ? Math.max(760, Math.min(920, at.height - 88)) : 920;
   const pos = at?.left != null ? { left: Math.max(0, at.left + at.width - width - 16), top: at.top + 72 } : {};
-  const make = p => chrome.windows.create({ url: `${wallet}/`, type: "popup", width, height, focused: true, ...p });
+  // ?ext=1: with no wallet in this browser the page asks for the passkey at once, not the welcome page (11-30)
+  const make = p => chrome.windows.create({ url: `${wallet}/?ext=1`, type: "popup", width, height, focused: true, ...p });
   const w = await make(pos).catch(() => make({})); // Chrome refuses a spot mostly off screen
   await chrome.storage.session.set({ popup: { windowId: w.id, tabId: w.tabs[0].id, byUser } });
 }
