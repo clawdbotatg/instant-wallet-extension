@@ -7,3 +7,9 @@ Overview: `README.md`. The website side: clawdbotatg/instant-wallet, `web/lib/ex
 - Austin loads it unpacked from this folder (`~/clawd/clawd-harness/projects/instant-wallet-extension`), so a push
   needs only a reload, no store release.
 - Check JS with `node --check`. No build step, no tests.
+
+## What to show first (Austin, 11-30)
+
+Any picture or blurb of Instant Wallet (store screenshots, share cards, a README top) leads with the wallet itself and
+these points: fast (a wallet in seconds), clean, no seed phrase, social recovery, backed by Safe. The model is the share
+card, `web/public/og4.png` in clawdbotatg/instant-wallet. Never lead with another site's page.

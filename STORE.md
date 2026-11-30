@@ -13,7 +13,9 @@ Submitted 11-14, so review took about 2 days. To check without the dashboard: op
 version and date. 0.1.14 is not uploaded yet. Publisher name "Instant Wallet", contact email verified, non-trader.
 
 - The dashboard has to be clicked by hand (Austin). Every page has its own Save draft; leaving a page without it loses the edits.
-- Listing: description, 2 screenshots (`1-wallet-list.png`, `2-approve.png`, on the v0.1.13 GitHub release), promo tile, category Tools.
+- Listing: description, promo tile, category Tools. Screenshots (on the v0.1.13 GitHub release): `1-wallet.png` first
+  (the wallet and its main points, CLAUDE.md "What to show first"), then `2-approve.png`. The store still has the old
+  `1-wallet-list.png` first until Austin swaps it in the dashboard (a listing change is reviewed again).
 - Official URL is empty: it needs instantwallet.io verified in Google Search Console (optional).
 - For an update: bump the version, `./build.sh`, Package → Upload new package, Submit.
 
