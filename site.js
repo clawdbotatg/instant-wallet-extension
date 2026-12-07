@@ -41,6 +41,7 @@ async function handle(method, params, id) {
       return { result: accounts() };
     case "eth_requestAccounts":
     case "wallet_requestPermissions": {
+      chrome.runtime.sendMessage({ type: "page-check" }).catch(() => {}); // WebCat, below: not waited for
       const perm = [{ parentCapability: "eth_accounts" }];
       // a first connect needs the person to have done something on this page (audit 11-13): a page they only opened
       // got their address, and could pop the wallet window, with no click at all
@@ -133,6 +134,60 @@ chrome.runtime.onMessage.addListener(m => {
   }
   const result = asked === "wallet_requestPermissions" && !m.error ? [{ parentCapability: "eth_accounts" }] : m.result;
   toPage({ type: "res", id: m.id, ...(m.error ? { error: m.error } : { result }) });
+});
+
+// ------------------------------------------------------------------ WebCat: this page's files, read again
+// The background asks (background.js, "WebCat"). Only for a site on WebCat's list. Everything here goes to this
+// site's own address and nowhere else.
+
+const b64url = buf => {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+/** One file of this site, again: Chrome's kept copy when it has one (the bytes the page got), else the server's. */
+async function reread(url) {
+  const r = await fetch(url, { cache: "force-cache", credentials: "same-origin", signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error(String(r.status));
+  return { hash: b64url(await crypto.subtle.digest("SHA-256", await r.arrayBuffer())), csp: r.headers.get("content-security-policy") };
+}
+
+async function audit() {
+  const seen = new Map(); // path → is it code (a script or a stylesheet)
+  const outside = new Set();
+  const add = (url, kind) => {
+    try {
+      const u = new URL(url, location.href);
+      if (!/^https?:$/.test(u.protocol)) return;
+      if (u.origin !== origin) return void (kind === "script" && outside.add(u.origin));
+      if (u.pathname.startsWith("/.well-known/webcat/")) return;
+      seen.set(u.pathname, seen.get(u.pathname) || !!kind);
+    } catch {}
+  };
+  for (const s of document.scripts) if (s.src) add(s.src, "script");
+  for (const l of document.querySelectorAll('link[rel~="stylesheet"], link[rel~="modulepreload"]')) add(l.href, "code");
+  for (const e of performance.getEntriesByType("resource")) {
+    const path = new URL(e.name).pathname;
+    // what the app reads by itself is its data, not its code: never asked for again, unless it is plainly a file
+    if (["fetch", "xmlhttprequest", "beacon"].includes(e.initiatorType) && !/\.(m?js|css|wasm|html)$/.test(path)) continue;
+    add(e.name, e.initiatorType === "script" ? "script" : /\.(m?js|css|wasm)$/.test(path) ? "code" : "");
+  }
+  const inline = [...document.scripts].filter(s => !s.src && s.textContent.trim() && (!s.type || /javascript|module/.test(s.type))).length;
+  const files = await Promise.all([...seen].slice(0, 150).map(async ([path, code]) => ({ path, code, hash: await reread(origin + path).then(r => r.hash, () => null) })));
+  const doc = await reread(origin + location.pathname).then(r => ({ path: location.pathname, ...r }), () => null);
+  return { doc, files, outside: [...outside], inline };
+}
+
+chrome.runtime.onMessage.addListener((m, _sender, reply) => {
+  if (m.type === "webcat-get" && String(m.path).startsWith("/.well-known/webcat/")) {
+    fetch(origin + m.path, { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(8000) }).then(r => (r.ok ? r.json() : null)).then(reply, () => reply(null));
+    return true;
+  }
+  if (m.type === "webcat-audit") {
+    audit().then(reply, () => reply(null));
+    return true;
+  }
 });
 
 // keep the page's provider in step: account, network, disconnect

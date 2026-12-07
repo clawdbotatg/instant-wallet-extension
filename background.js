@@ -10,6 +10,9 @@
 // answer every request.
 const WALLETS = ["https://instantwallet.io", "https://local.instantwallet.io"];
 
+// the page check (WebCat, below): webcat.js is built from the wallet's code, see its first line
+if (typeof importScripts === "function" && !self.iwWebcat) importScripts("webcat.js");
+
 // the toolbar button opens the same window, with the whole wallet in it
 chrome.action.onClicked.addListener(() => inLine(() => showWallet()));
 
@@ -25,6 +28,7 @@ async function fromSite(m, sender) {
   if (m.type === "open" && sender.origin === location.origin) return inLine(() => showWallet()); // the options page's button
   if (!sender.tab || m.type === "ready" || m.type === "res") return { error: { code: 4100, message: "Not allowed" } };
   if (m.type === "rpc") return rpc(m.chainId, m.method, m.params);
+  if (m.type === "page-check") return { page: (await pageCheck(sender)) ?? null }; // a site connects: is the page its signed release?
   if (m.type === "ask") {
     // connect (no wallet known yet) or a key request: to the Instant Wallet window, answered later
     const origin = sender.origin;
@@ -36,6 +40,9 @@ async function fromSite(m, sender) {
       params: m.params,
       chainId: m.chainId,
     };
+    // is this page its signed release (WebCat)? The wallet's card says so. Never holds a request more than 6 seconds
+    const page = await Promise.race([pageCheck(sender).catch(() => undefined), new Promise(ok => setTimeout(ok, 6000))]);
+    if (page) entry.page = page;
     await forward(entry);
     return { queued: true };
   }
@@ -51,6 +58,49 @@ async function rpc(chainId, method, params) {
   });
   const j = await res.json().catch(() => ({ error: { code: -32603, message: `RPC ${res.status}` } }));
   return j.error ? { error: j.error.code ? j.error : { code: -32603, message: String(j.error) } } : { result: j.result };
+}
+
+// ------------------------------------------------------------------ WebCat: is this page its signed release?
+
+// A site on WebCat's list publishes a signed list of its files' hashes. When such a site first uses the wallet, its
+// page's files are read a second time by site.js and hashed, and webcat.js holds them against the signed list.
+// The toolbar button gets a ✓ or a !, and the wallet's card for the site's next request says the same.
+// Only for a site on the list (kept 6 hours, from webcat.freedom.press, which learns no site's name); any other
+// page costs nothing and nothing is asked. What this can't catch: see the first lines of the wallet's lib/webcat-ext.ts.
+//   session: page:<tab>:<frame> { url, at, page }   local: webcatList
+const CHECK_TTL = 60_000;
+const checking = new Map();
+
+function pageCheck(sender) {
+  const tabId = sender.tab.id, frameId = sender.frameId ?? 0, url = sender.url;
+  const key = `page:${tabId}:${frameId}`;
+  const now = checking.get(key);
+  if (now?.url === url) return now.p;
+  const p = (async () => {
+    const { [key]: had } = await chrome.storage.session.get(key);
+    if (had && had.url === url && Date.now() - had.at < CHECK_TTL) return had.page ?? undefined;
+    const { webcatList } = await chrome.storage.local.get("webcatList");
+    if (webcatList && !iwWebcat.kept.has("iws.webcat")) iwWebcat.kept.set("iws.webcat", webcatList);
+    const page = await iwWebcat.pageCheck(sender.origin, m => chrome.tabs.sendMessage(tabId, m, { frameId })).catch(() => undefined);
+    const list = iwWebcat.kept.get("iws.webcat");
+    if (list && list !== webcatList) await chrome.storage.local.set({ webcatList: list });
+    await chrome.storage.session.set({ [key]: { url, at: Date.now(), page: page ?? null } });
+    if (frameId === 0) badge(tabId, page);
+    return page;
+  })();
+  checking.set(key, { url, p });
+  p.finally(() => checking.get(key)?.p === p && checking.delete(key));
+  return p;
+}
+
+/** The toolbar button, for this tab (Chrome clears it when the tab goes elsewhere). */
+function badge(tabId, page) {
+  const bad = page && page.state !== "match";
+  const v = page?.version ? ` ${String(page.version).split("+")[0]}` : "";
+  const title = !page ? "Instant Wallet" : page.state === "match" ? `WebCat: this page matches signed release${v}` : page.state === "differs" ? `WebCat: this page does not match its signed release (${page.bad[0]})` : "WebCat: this site's signed release does not verify";
+  chrome.action.setBadgeText({ tabId, text: !page ? "" : bad ? "!" : "✓" }).catch(() => {});
+  chrome.action.setBadgeBackgroundColor({ tabId, color: bad ? "#c62828" : "#2e7d32" }).catch(() => {});
+  chrome.action.setTitle({ tabId, title }).catch(() => {});
 }
 
 // ------------------------------------------------------------------ the wallet window
