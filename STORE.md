@@ -66,5 +66,5 @@ Dashboard: https://addons.mozilla.org/developers/addon/instant-wallet/versions
   site: the GitHub issues page. No privacy policy. Source code: answered No (nothing is minified or built).
 - Notes to Reviewer say: no build step, no account needed, how to test, why the content scripts run on all sites.
 - For an update: bump the version, `./build.sh`, Upload a New Version on the dashboard.
-- [ ] Not tested in Firefox: Face ID in the wallet window. Tested in Firefox 160 (11-14): shows in the wallet list,
-  reads work.
+- [x] Tested in Firefox by Austin 12-12 (0.1.17, loaded from `dist/firefox`): passkey sign-in in the wallet window,
+  connect on a site, and signing all work.
