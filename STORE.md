@@ -52,9 +52,19 @@ Source: https://github.com/clawdbotatg/instant-wallet-extension
 
 ## Firefox (addons.mozilla.org)
 
-- [x] Firefox build (`dist/firefox.zip`): a background script instead of a service worker, id `extension@instantwallet.io`,
-  Firefox 140+. `web-ext lint`: 0 errors. Tested in Firefox 160: shows in the wallet list, reads work.
-- [ ] Mozilla account for Austin (none yet), then Submit a New Add-on → On this site
-- [ ] Listing: same text and pictures as Chrome. Category: Other. Licence: MIT.
-- [ ] Not tested in Firefox: Face ID in the wallet window. The wedgie can't work there (Firefox has no USB serial).
-- [ ] Source code: not needed (nothing is minified or built).
+**Submitted 12-11 (0.1.17), awaiting review.** Mozilla says up to 24 hours, longer if picked for manual review; an
+email comes when it is published. Listing: https://addons.mozilla.org/firefox/addon/instant-wallet/ (live once passed).
+Dashboard: https://addons.mozilla.org/developers/addon/instant-wallet/versions
+
+- Account: austin.griffith@ethereum.org, developer name "Instant Wallet". Mozilla requires two-step authentication to
+  submit; Austin has the authenticator.
+- Build (`dist/firefox.zip`): a background script instead of a service worker, id `extension@instantwallet.io`,
+  Firefox 140+, desktop only (Firefox for Android has no popup windows, so it is left unticked). Validation: 0 errors,
+  1 warning (the Android minimum version, which does not apply).
+- Listing: the Chrome description, with "Face ID or your fingerprint" in place of the wedgie (Firefox has no USB
+  serial). Same four screenshots in the same order, icon `icons/128.png`. Category: none fits. Licence: MIT. Support
+  site: the GitHub issues page. No privacy policy. Source code: answered No (nothing is minified or built).
+- Notes to Reviewer say: no build step, no account needed, how to test, why the content scripts run on all sites.
+- For an update: bump the version, `./build.sh`, Upload a New Version on the dashboard.
+- [ ] Not tested in Firefox: Face ID in the wallet window. Tested in Firefox 160 (11-14): shows in the wallet list,
+  reads work.
