@@ -52,9 +52,10 @@ Source: https://github.com/clawdbotatg/instant-wallet-extension
 
 ## Firefox (addons.mozilla.org)
 
-**Disabled by Mozilla 12-11 (0.1.17): "deceptive or misleading", no details, review notes empty. Appeal filed 12-16**
-(decision `01a267b7-69e0-77f0-b9e3-808f122735fe`); the answer comes by email. The appeal says: open source, live on
-Chrome, launch tweet, no keys, no impersonation, "Backed by Safe" means a Safe smart account and we will reword it.
+**Live again, seen 12-21 (0.1.17).** Mozilla disabled it 12-11 as "deceptive or misleading", with no details. Appeal
+filed 12-16 (decision `01a267b7-69e0-77f0-b9e3-808f122735fe`). To check without a login:
+`https://addons.mozilla.org/api/v5/addons/addon/instant-wallet/` says `status: public`.
+- [ ] The appeal promised to reword "Backed by Safe" (it means a Safe smart account). Not done yet.
 
 Submitted 12-11 (0.1.17). Mozilla says up to 24 hours, longer if picked for manual review; an
 email comes when it is published. Listing: https://addons.mozilla.org/firefox/addon/instant-wallet/ (live once passed).
