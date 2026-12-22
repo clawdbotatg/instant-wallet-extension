@@ -31,7 +31,7 @@ async function fromSite(m, sender) {
     const entry = {
       rid: `${sender.tab.id}:${sender.frameId ?? 0}:${m.id}`,
       origin,
-      icon: sender.tab.favIconUrl,
+      icon: /^(https?:|data:image\/)/.test(m.icon) ? m.icon : undefined, // site.js reads it: tab.favIconUrl needs the "tabs" permission
       method: m.method,
       params: m.params,
       chainId: m.chainId,

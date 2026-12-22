@@ -82,12 +82,15 @@ async function handle(method, params, id) {
   return err(4200, `${method} is not supported`);
 }
 
+/** The site's icon, shown in the wallet window: the one the page names, or /favicon.ico. */
+const siteIcon = () => document.querySelector('link[rel~="icon" i][href]')?.href || `${origin}/favicon.ico`;
+
 /** Needs the wallet tab: answered later, through chrome.runtime.onMessage below. */
 async function ask(method, params, id, asked = method) {
   if (!touched()) return err(4001, "Click something on the page first.");
   if (waiting.size >= MAX_WAITING) return err(-32002, "Instant Wallet already has requests from this page. Answer those first.");
   waiting.set(id, asked);
-  const r = await chrome.runtime.sendMessage({ type: "ask", id, method, params, chainId: chainId() });
+  const r = await chrome.runtime.sendMessage({ type: "ask", id, method, params, chainId: chainId(), icon: siteIcon() });
   if (r?.error) return waiting.delete(id), r;
   return null; // answered later
 }

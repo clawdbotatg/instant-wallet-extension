@@ -40,13 +40,17 @@ Source: https://github.com/clawdbotatg/instant-wallet-extension
 - Official URL is empty: it needs instantwallet.io verified in Google Search Console (optional).
 - For an update: bump the version, `./build.sh`, Package → Upload new package, Submit.
 
+- [ ] **Google warning 12-21 ("Purple Potassium"): remove the `tabs` permission within 30 days (by about 01-20) or the
+  listing is removed.** Done in 0.1.19; still to upload and submit. It must be approved before the deadline, not only sent.
+  On the Privacy tab, change the host permission text to the one below.
+
 ### Privacy tab
 
 - **Single purpose:** Connect your Instant Wallet (instantwallet.io) to websites, so you can use it on any site that asks for a wallet.
 - **storage:** Keeps your wallet address, the sites you connected, and your settings, on your computer.
-- **tabs:** To tell you which site is asking (its address and icon), and to find the Instant Wallet window to hand the request to.
+- **tabs:** gone since 0.1.19, Google asked (12-21). Don't add it back: `tab.url`, `title` and `favIconUrl` need it, the rest of `chrome.tabs` doesn't.
 - **scripting:** Adds the wallet bridge to an Instant Wallet tab that was already open when the extension was installed or updated. Only on instantwallet.io.
-- **Host permission (all sites, content scripts):** A wallet has to be there before a site looks for one. The script adds "Instant Wallet" to the site's wallet list (EIP-6963) and passes the site's wallet requests on. It reads nothing from the page.
+- **Host permission (all sites, content scripts):** A wallet has to be there before a site looks for one. The script adds "Instant Wallet" to the site's wallet list (EIP-6963) and passes the site's wallet requests on. The only thing it reads from the page is the address of the site's icon, to show it in the wallet window.
 - **Remote code:** No. All code is in the package. The wallet itself is a normal web page (instantwallet.io) in its own window.
 - **Data use:** Nothing collected. Tick none. Certify all three (not sold, not used for anything else, not for credit).
 
