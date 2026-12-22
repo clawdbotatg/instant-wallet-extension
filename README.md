@@ -1,7 +1,7 @@
 # Instant Wallet browser extension
 
 [Instant Wallet](https://instantwallet.io) is an Ethereum wallet in seconds that will last forever: no seed phrase,
-social recovery, backed by Safe. This extension puts it on any site. It holds no keys. A site asks, Instant Wallet pops
+social recovery, built on Safe smart accounts. This extension puts it on any site. It holds no keys. A site asks, Instant Wallet pops
 up in a small window, you approve there (Face ID, the wedgie), the answer goes back to the site.
 
 Chrome Web Store: https://chromewebstore.google.com/detail/instant-wallet/pbdhealfpnimcjjipgfhdplmecogkhdg

@@ -24,7 +24,7 @@ Instant Wallet: an Ethereum wallet in seconds that will last forever.
 
 - No seed phrase. Face ID or your fingerprint signs.
 - Social recovery. Lose your signers and you can get the wallet back. You get at least 7 days to cancel a recovery.
-- Backed by Safe. Your wallet is a Safe smart account with the same address on 14 networks. Add signers and pick how many must sign.
+- Built on Safe smart accounts. Your wallet has the same address on 14 networks. Add signers and pick how many must sign.
 - Fast and clean. Every transaction is shown in plain words before you sign.
 - Open source. You can run it all on your own computer.
 
@@ -55,7 +55,8 @@ Source: https://github.com/clawdbotatg/instant-wallet-extension
 **Live again, seen 12-21 (0.1.17).** Mozilla disabled it 12-11 as "deceptive or misleading", with no details. Appeal
 filed 12-16 (decision `01a267b7-69e0-77f0-b9e3-808f122735fe`). To check without a login:
 `https://addons.mozilla.org/api/v5/addons/addon/instant-wallet/` says `status: public`.
-- [ ] The appeal promised to reword "Backed by Safe" (it means a Safe smart account). Not done yet.
+- [ ] The appeal promised to reword "Backed by Safe". Done in 0.1.18 (12-21); still to upload to Firefox and Chrome, and to
+  change by hand in both stores' long descriptions (the "Built on Safe smart accounts" line above).
 
 Submitted 12-11 (0.1.17). Mozilla says up to 24 hours, longer if picked for manual review; an
 email comes when it is published. Listing: https://addons.mozilla.org/firefox/addon/instant-wallet/ (live once passed).

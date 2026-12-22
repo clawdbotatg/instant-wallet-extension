@@ -11,5 +11,5 @@ Overview: `README.md`. The website side: clawdbotatg/instant-wallet, `web/lib/ex
 ## What to show first (Austin, 11-30)
 
 Any picture or blurb of Instant Wallet (store screenshots, share cards, a README top) leads with the wallet itself and
-these points: fast (a wallet in seconds), clean, no seed phrase, social recovery, backed by Safe. The model is the share
+these points: fast (a wallet in seconds), clean, no seed phrase, social recovery, built on Safe smart accounts (never "backed by Safe": Mozilla, 12-11). The model is the share
 card, `web/public/og4.png` in clawdbotatg/instant-wallet. Never lead with another site's page.
