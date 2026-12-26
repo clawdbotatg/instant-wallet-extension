@@ -41,8 +41,9 @@ Source: https://github.com/clawdbotatg/instant-wallet-extension
 - For an update: bump the version, `./build.sh`, Package → Upload new package, Submit.
 
 - [ ] **Google warning 12-21 ("Purple Potassium"): remove the `tabs` permission within 30 days (by about 01-20) or the
-  listing is removed.** Done in 0.1.19; still to upload and submit. It must be approved before the deadline, not only sent.
-  On the Privacy tab, change the host permission text to the one below.
+  listing is removed.** Done in 0.1.19. Submitted 12-26: Austin dragged `chrome.zip` in (Select file did nothing), an
+  OpenAI agent (Skydive) did the Privacy text and the description and reported "in review". Not seen by Claude: the
+  dashboard is closed to it. The status stays "Warned" until Google approves. Done when the store page shows 0.1.19.
 
 ### Privacy tab
 
